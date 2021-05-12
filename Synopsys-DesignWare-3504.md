@@ -2,7 +2,7 @@ This page covers the link layer DW3505 from Synopsys. The link layer is built in
 
 The acontis internal name for this link layer is **emllDW3504**
 
-# STM32MP157A-EV1 and STM32MP157C-EV1
+# STM32MP157A-EV1
 <pre><code>
 ethernet@5800a000 {
     compatible = "st,stm32mp1-dwmac", "snps,dwmac-4.20a", <strong>"atemsys"</strong>;
