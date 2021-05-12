@@ -1,0 +1,55 @@
+This page covers the link layer FslFec from NXP, formerly Freescale. The link layer is built into the i.MX6, i.MX7 and i.MX8 SoC families, among others.
+
+# Toradex Colibri iMX7D
+
+To use the Toradex Colibri iMX7D 1GB SoM, the LDO1 controller must be activated, as the standard Linux Ethernet driver switches it off when it is unloaded.
+The property `regulator-always-on` must add to the `LDO1` node:
+
+Before:
+<pre><code>
+LDO1 {
+    regulator-min-microvolt = <0x1b7740>;
+    regulator-max-microvolt = <0x325aa0>;
+    regulator-boot-on;
+    linux,phandle = <0x56>;
+    phandle = <0x56>;
+};
+</code></pre>
+
+After:
+<pre><code>  
+LDO1 {
+    regulator-min-microvolt = <0x1b7740>;
+    regulator-max-microvolt = <0x325aa0>;
+    regulator-boot-on;
+    <strong>regulator-always-on;</strong>
+    linux,phandle = <0x56>;
+    phandle = <0x56>;
+};
+</code></pre>
+
+# Toradex Colibri iMX8
+To use the Toradex Colibri iMX8 SoM, the IOMMU has to be deactivated in the ethernet device node.
+Before:
+<pre><code>
+ethernet@5b040000 {
+    compatible = "fsl,imx8qm-fec\0atemsys";
+    atemsys-Ident = "FslFec"; 
+    atemsys-Instance = <0x1>;
+    ...
+    iommus = <0x132 0x12 0x7f80>;
+    status = "okay";
+};
+</code></pre>
+After:
+<pre><code>
+ethernet@5b040000 {
+    compatible = "fsl,imx8qm-fec\0atemsys";
+    atemsys-Ident = "FslFec"; 
+    atemsys-Instance = <0x1>;
+    ...
+    <strong>#iommus = <0x132 0x12 0x7f80>;</strong>
+    status = "okay";
+};
+</code></pre>
+
