@@ -3,4 +3,7 @@ This wiki contains adaptations to Linux device trees for different link layers i
 
 The collection will be expanded over time and can also serve as an example for adaptations to custom boards device tree's.
 
-- [[Freescale FslFec - emllFslFec]]
+- [[Freescale FslFec]]
+- [[Synopsys DesignWare 3504]]
+- [[Texas Instruments ICSS]]
+- [[Xilinx GEM]]
