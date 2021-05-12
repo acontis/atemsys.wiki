@@ -2,7 +2,7 @@ This page covers the link layer GEM from Xilinx. The link layer is built into th
 
 The acontis internal name for this link layer is **emllGEM**
 
-# Zynq Z7000
+# Zynq-7000 SoC ZC702 Evaluation Kit
 <pre><code>
 ethernet@e000b000 {
     compatible = <strong>"atemsys"</strong>, "cdns,zynq-gem", "cdns,gem";
