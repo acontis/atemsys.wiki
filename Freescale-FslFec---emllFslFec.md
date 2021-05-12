@@ -29,7 +29,8 @@ LDO1 {
 </code></pre>
 
 # Toradex Colibri iMX8
-To use the Toradex Colibri iMX8 SoM, the IOMMU has to be deactivated in the ethernet device node.
+To use the Toradex Colibri iMX8 SoM, the `iommus` property has to be deactivated in the `ethernet` node.
+
 Before:
 <pre><code>
 ethernet@5b040000 {
