@@ -65,6 +65,7 @@ uio_pruss2_evt1: uio_pruss2_evt1 {
 };
 </code></pre>
 ### AM571x
+Additional interrupts required
 <pre><code>
 &pruss2_eth {
     interrupts = &lt;GIC_SPI 188 IRQ_TYPE_LEVEL_HIGH>, 
