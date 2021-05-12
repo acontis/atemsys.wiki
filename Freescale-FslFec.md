@@ -1,5 +1,7 @@
 This page covers the link layer FslFec from NXP, formerly Freescale. The link layer is built into the i.MX6, i.MX7 and i.MX8 SoC families, among others.
 
+The acontis internal name for this link layer is **emllFslFec**
+
 # Toradex Colibri iMX7D
 
 To use the Toradex Colibri iMX7D 1GB SoM, the LDO1 controller must be activated, as the standard Linux Ethernet driver switches it off when it is unloaded.
