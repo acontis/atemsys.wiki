@@ -56,3 +56,18 @@ ethernet@5b040000 {
 };
 </code></pre>
 
+# Variscite VAR-SOM-MX8M-PLUS
+The Mdio bus is shared between the `dwmac` and the `fsl-fec`. The `dwmac` is the Mdio master and must assigned to Linux. 
+
+LinkLayer `emllFslFec` then uses the Linux Mdio driver to communicate with the PHY. To activate this operating mode, the `emllFslFec` parameter ` osdriver` must be used.
+
+<pre><code>
+ethernet@30be0000 {
+        compatible = "fsl,imx8mm-fec\0fsl,imx8mq-fec\0fsl,imx6sx-fec<strong>\0atemsys";
+        atemsys-Ident = "FslFec";
+        atemsys-Instance = <0x1>;</strong>
+        ...
+        phy-mode = "rgmii";
+        phy-handle = <0x48>;
+};
+</code></pre>
