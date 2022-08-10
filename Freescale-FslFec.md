@@ -56,10 +56,27 @@ ethernet@5b040000 {
 };
 </code></pre>
 
+# Toradex Verdin iMX8M Plus
+Two Ethernet MACs are implemented on the Toradex Verdin iMX8M Plus module. On the one hand the `DWMAC-EQOS` which is currently not compatible with the Acontis link layers and on the other hand the `fsl-fec`, which can be used with the link layer `emllFslFec`.
+
+To run the `emllFslFec` link layer with the parameter `EC_T_LINK_PARMS_FSLFEC::ePhyInterface = ePHY_OSDRIVER` the interrupts in the `ethernet-phy` node must be disabled.
+
+<pre><code>
+ethernet@30be0000 {
+	compatible = "fsl,imx8mm-fec\0fsl,imx8mq-fec\0fsl,imx6sx-fec<strong>\0atemsys";
+        atemsys-Ident = "FslFec";</strong>
+        ...
+        ethernet-phy@7 {
+		compatible = "ethernet-phy-ieee802.3-c22";<strong>
+		#interrupt-parent = <0x3d>;
+		#interrupts = <0x12 0x08>;</strong>
+};
+</code></pre>
+
 # Variscite VAR-SOM-MX8M-PLUS
 The Mdio bus is shared between the `dwmac` and the `fsl-fec`. The `dwmac` is the Mdio master and must assigned to Linux. 
 
-LinkLayer `emllFslFec` then uses the Linux Mdio driver to communicate with the PHY. To activate this operating mode, the `emllFslFec` parameter `EC_T_LINK_PARMS_FSLFEC::ePhyInterface = ePHY_OSDRIVER` must be set.
+Link layer `emllFslFec` then uses the Linux Mdio driver to communicate with the PHY. To activate this operating mode, the `emllFslFec` parameter `EC_T_LINK_PARMS_FSLFEC::ePhyInterface = ePHY_OSDRIVER` must be set.
 
 <pre><code>
 ethernet@30be0000 {
