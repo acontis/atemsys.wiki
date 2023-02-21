@@ -30,31 +30,6 @@ LDO1 {
 };
 </code></pre>
 
-# Toradex Colibri iMX8
-To use the Toradex Colibri iMX8 SoM, the `iommus` property has to be deactivated in the `ethernet` node.
-
-Before:
-<pre><code>
-ethernet@5b040000 {
-    compatible = "fsl,imx8qm-fec\0atemsys";
-    atemsys-Ident = "FslFec"; 
-    atemsys-Instance = <0x1>;
-    ...
-    iommus = <0x132 0x12 0x7f80>;
-    status = "okay";
-};
-</code></pre>
-After:
-<pre><code>
-ethernet@5b040000 {
-    compatible = "fsl,imx8qm-fec\0atemsys";
-    atemsys-Ident = "FslFec"; 
-    atemsys-Instance = <0x1>;
-    ...
-    <strong>#iommus = <0x132 0x12 0x7f80>;</strong>
-    status = "okay";
-};
-</code></pre>
 
 # Toradex Verdin iMX8M Plus
 Two Ethernet MACs are implemented on the Toradex Verdin iMX8M Plus module. On the one hand the `DWMAC-EQOS` which is currently not compatible with the Acontis link layers and on the other hand the `fsl-fec`, which can be used with the link layer `emllFslFec`.
