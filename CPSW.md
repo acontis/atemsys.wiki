@@ -36,7 +36,7 @@ ethernet@4a100000 {
 		<strong>atemsys-Ident = "CPSW";</strong>
 		<strong>atemsys-Instance = <0x1>;</strong>
 		<strong>atemsys-phy-reset-gpios = <0x43 0x05 0x01>;</strong>
-		<strong>temsys-phy-reset-duration = <0x02>;</strong>
+		<strong>atemsys-phy-reset-duration = <0x02>;</strong>
 
 		mac-address = [00 00 00 00 00 00];
 		phy-handle = <0x44>;
