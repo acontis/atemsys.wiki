@@ -13,3 +13,17 @@ So the ``"ethernet/am654-cpsw-nuss"`` device tree node must be modified, by chan
         ...
 
 </code></pre>
+
+So the ``"ethernet/am642-cpsw-nuss"`` device tree node must be modified likewise.
+Second port of am642-cpsw-nuss is not supported.
+
+<pre><code>
+    ethernet@8000000 {
+        compatible = "atemsys";
+        atemsys-Ident = "CPSWG";
+        atemsys-Instance = <0x1>;
+        ...
+        #dma-coherent;
+        ...
+
+</code></pre>
