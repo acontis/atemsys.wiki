@@ -14,8 +14,7 @@ So the ``"ethernet/am654-cpsw-nuss"`` device tree node must be modified, by chan
 
 </code></pre>
 
-So the ``"ethernet/am642-cpsw-nuss"`` device tree node must be modified likewise.
-Second port of am642-cpsw-nuss is not supported.
+So the ``"ethernet/am642-cpsw-nuss"`` device tree node must be modified likewise, for one port.
 
 <pre><code>
     ethernet@8000000 {
@@ -26,4 +25,38 @@ Second port of am642-cpsw-nuss is not supported.
         #dma-coherent;
         ...
 
+</code></pre>
+
+For both ports:
+but you maybe need to adjust pinctrl.
+
+<pre><code>
+ethernet@8000000 {
+	compatible = "atemsys";
+	atemsys-Ident = "CPSWG";
+	#address-cells = <0x02>;
+	...
+
+	ethernet-ports {
+		...
+		port@1 {
+			compatible = "atemsys";
+			atemsys-Ident = "CPSWG";
+			atemsys-Instance = <0x1>;
+			...
+			
+			mdio@f00 {
+				...
+			};
+		};
+
+		port@2 {
+			compatible = "atemsys";
+			atemsys-Ident = "CPSWG";
+			atemsys-Instance = <0x2>;
+			...
+		};
+	};
+	...
+};
 </code></pre>
