@@ -3,9 +3,9 @@ This wiki contains adaptations to Linux device trees for different link layers i
 
 The collection will be expanded over time and can also serve as an example for adaptations to custom board device tree's.
 
+- [[Broadcom Genet]]
+- [[Cadence GEM/MACB]]
 - [[Freescale FslFec]]
 - [[Synopsys DesignWare 3504]]
 - [[Texas Instruments ICSS]]
 - [[Texas Instruments CPSWG]]
-- [[Cadence GEM/MACB]]
-- [[Broadcom Genet]]
