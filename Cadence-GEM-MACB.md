@@ -1,4 +1,5 @@
-This page covers the link layer GEM from Xilinx. The link layer is built into the Zynq-7000 and Zynq Ultrascale+ SoC families, among others.
+This page covers the link layer GEM from Cadence. 
+The link layer is built into Xilinx Zynq-7000 and Zynq Ultrascale+ SoC families, into Broadcom BCM2712 (Raspberry Pi 5) and Microchip PolarFire.
 
 The acontis internal name for this link layer is **emllGEM**
 
