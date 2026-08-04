@@ -5,6 +5,7 @@ The collection will be expanded over time and can also serve as an example for a
 
 - [[Broadcom Genet]]
 - [[Cadence GEM/MACB]]
+- [[Freescale FslEnetc]]
 - [[Freescale FslFec]]
 - [[Synopsys DesignWare 3504]]
 - [[Synopsys DesignWare Cores XGMAC]]
