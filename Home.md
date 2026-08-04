@@ -7,5 +7,8 @@ The collection will be expanded over time and can also serve as an example for a
 - [[Cadence GEM/MACB]]
 - [[Freescale FslFec]]
 - [[Synopsys DesignWare 3504]]
-- [[Texas Instruments ICSS]]
+- [[Synopsys DesignWare Cores XGMAC]]
+- [[Texas Instruments CPSW]]
 - [[Texas Instruments CPSWG]]
+- [[Texas Instruments ICSS]]
+
